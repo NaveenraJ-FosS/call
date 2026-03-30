@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>call back</title>
+</head>
+<body>
+<script>
+// Function that accepts a callback
+function greet(name, callback) {
+  console.log("Hello " + name);
+  callback();
+}
+
+// Callback function
+function sayBye() {
+  console.log("Goodbye!");
+}
+
+// Create a Promise
+const myPromise = new Promise(function(resolve, reject) {
+  let success = true;
+
+  if (success) {
+    resolve("Hello Gokul! Promise resolved successfully!");
+  } else {
+    reject("Sorry Gokul! Promise rejected!");
+  }
+});
+
+// Call the function with callback
+greet("Gokul", sayBye);
+
+// Handle the Promise
+myPromise
+  .then(function(result) {
+    console.log(result);
+  })
+  .catch(function(error) {
+    console.log(error);
+  });
+</script>
+    
+</body>
+</html>
